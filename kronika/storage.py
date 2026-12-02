@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS articles (
     lead             TEXT,
     body             TEXT,
     images           TEXT,                   -- JSON list
+    videos           TEXT,                   -- JSON list
     category         TEXT,
     category_scores  TEXT,                   -- JSON dict
     locations        TEXT,                   -- JSON list
@@ -30,7 +31,7 @@ CREATE INDEX IF NOT EXISTS ix_articles_published ON articles(published);
 CREATE INDEX IF NOT EXISTS ix_articles_category ON articles(category);
 """
 
-_JSON_COLS = ("images", "category_scores", "locations")
+_JSON_COLS = ("images", "videos", "category_scores", "locations")
 
 
 class Store:
@@ -44,7 +45,8 @@ class Store:
     def _migrate(self) -> None:
         """Dodaje kolumny z nowszych wersji do istniejącej bazy."""
         cols = {r[1] for r in self.conn.execute("PRAGMA table_info(articles)")}
-        for name, ddl in (("classified_by", "TEXT DEFAULT 'rules'"), ("event_place", "TEXT")):
+        for name, ddl in (("classified_by", "TEXT DEFAULT 'rules'"), ("event_place", "TEXT"),
+                          ("videos", "TEXT")):
             if name not in cols:
                 self.conn.execute(f"ALTER TABLE articles ADD COLUMN {name} {ddl}")
         self.conn.commit()

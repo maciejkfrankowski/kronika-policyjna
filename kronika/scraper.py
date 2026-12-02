@@ -115,6 +115,7 @@ def parse_article(html: str, source: Source, meta: dict) -> Article:
         if txt:
             paragraphs.append(txt)
     images = [urljoin(source.base_url, a["href"]) for a in art.select(".zdjecia a[href]")]
+    videos = parse_videos(art, source.base_url)
 
     return Article(
         source_id=source.id,
@@ -125,7 +126,24 @@ def parse_article(html: str, source: Source, meta: dict) -> Article:
         lead=lead,
         body="\n\n".join(paragraphs),
         images=images,
+        videos=videos,
     )
+
+
+_YT_ID = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([\w-]{11})")
+
+
+def parse_videos(art, base_url: str) -> list[str]:
+    """Filmy w komunikacie: <lite-youtube videoid>, iframe YouTube, <video>/<a> do .mp4."""
+    out: list[str] = []
+    for el in art.select("lite-youtube[videoid]"):
+        out.append(f"https://www.youtube.com/watch?v={el['videoid']}")
+    for el in art.select("iframe[src], a[href]"):
+        if m := _YT_ID.search(el.get("src") or el.get("href") or ""):
+            out.append(f"https://www.youtube.com/watch?v={m.group(1)}")
+    for el in art.select("video[src], video source[src], a[href$='.mp4']"):
+        out.append(urljoin(base_url, el.get("src") or el.get("href")))
+    return list(dict.fromkeys(out))
 
 
 def iter_list_pages(fetcher: Fetcher, source: Source, max_pages: int) -> Iterator[dict]:

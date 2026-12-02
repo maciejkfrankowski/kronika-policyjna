@@ -16,6 +16,7 @@ class Article:
     lead: str = ""
     body: str = ""
     images: list[str] = field(default_factory=list)
+    videos: list[str] = field(default_factory=list)   # linki do filmów (YouTube, mp4)
     category: str | None = None
     category_scores: dict[str, int] = field(default_factory=dict)
     locations: list[str] = field(default_factory=list)

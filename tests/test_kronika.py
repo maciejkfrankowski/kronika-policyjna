@@ -221,3 +221,30 @@ def test_headline_skips_prevention_heavy():
     ], src)[::-1]
     assert headline_score(crime)[0] > 0
     assert headline_score(talk) == (-1,)
+
+
+def test_thumb_url_and_videos():
+    from bs4 import BeautifulSoup
+
+    from kronika.scraper import parse_videos
+    from kronika.site import thumb_url
+
+    assert thumb_url("https://police.policja.gov.pl/dokumenty/zalaczniki/211/211-248903.jpg?=17") == \
+        "https://police.policja.gov.pl/dokumenty/zalaczniki/211/mini/211-248903_m1.jpg"
+    assert thumb_url("https://example.com/a.jpg") == "https://example.com/a.jpg"
+    html = ('<article><lite-youtube videoid="dQw4w9WgXcQ"></lite-youtube>'
+            '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>'
+            '<video src="/f/film.mp4"></video></article>')
+    vids = parse_videos(BeautifulSoup(html, "html.parser"), "https://x.policja.gov.pl")
+    assert vids == ["https://www.youtube.com/watch?v=dQw4w9WgXcQ", "https://x.policja.gov.pl/f/film.mp4"]
+
+
+def test_site_card_photo_credit(tmp_path):
+    src = [Source("kpp-a", "Komenda Powiatowa Policji w A", "https://a.policja.gov.pl", "/a", "zp")]
+    a = _site_art("kpp-a", "1", "Kradzież", date(2026, 11, 24), "kradzieze")
+    a.images = ["https://a.policja.gov.pl/dokumenty/zalaczniki/1/1-2.jpg"]
+    build_site([a], src, tmp_path / "s", "woj. testowe", today=date(2026, 11, 25))
+    html = (tmp_path / "s/kategoria/kradzieze.html").read_text(encoding="utf-8")
+    assert "/dokumenty/zalaczniki/1/mini/1-2_m1.jpg" in html and "fot. KPP w A" in html
+    big = (tmp_path / "s/index.html").read_text(encoding="utf-8")   # „Najważniejsze” = pełne zdjęcie
+    assert "/dokumenty/zalaczniki/1/1-2.jpg" in big

@@ -42,11 +42,14 @@
       const hits = index.filter((r) => (!c || r.c === c) && terms.every((t) => r._n.includes(t))).slice(0, 100);
       count.textContent = `Znaleziono: ${hits.length}${hits.length === 100 ? "+" : ""}`;
       out.innerHTML = hits.map((r) => `
-        <article class="card cat-${r.c}">
+        <article class="card cat-${r.c}${r.i ? " has-photo" : ""}">
+          ${r.i ? `<figure class="thumb"><img src="${esc(r.i)}" alt="" loading="lazy"><figcaption>fot. ${esc(r.u)}</figcaption></figure>` : ""}
+          <div class="card-body">
           <a class="tag cat-${r.c}" href="${root}kategoria/${r.c}.html">${esc(cats[r.c] || r.c)}</a>
           <h3><a href="${root}wpis/${r.s}.html">${esc(r.t)}</a></h3>
           <p class="meta"><time>${r.d.split("-").reverse().join(".")}</time><span class="unit">${esc(r.u)}</span></p>
           <p class="lead">${esc(r.l)}</p>
+          </div>
         </article>`).join("");
     };
     fetch(`${root}data/search.json`).then((r) => r.json()).then((data) => {

@@ -6,12 +6,25 @@
 </p>
 {%- endmacro %}
 
+{% macro photo(e, big=false) -%}
+<figure class="thumb">
+  <a href="{{ root }}wpis/{{ e.slug }}.html" tabindex="-1" aria-hidden="true">
+    <img src="{{ e.photo if big else e.thumb }}" alt="" loading="lazy" decoding="async"{% if not big %} onerror="this.onerror=null;this.src='{{ e.photo }}'"{% endif %}>
+  </a>
+  <figcaption>{{ e.credit }}</figcaption>
+</figure>
+{%- endmacro %}
+
 {% macro card(e, show_unit=true, show_cat=false, big=false) -%}
-<article class="card{% if big %} card-big{% endif %} cat-{{ e.cat.key }}" data-cat="{{ e.cat.key }}" data-unit="{{ e.a.source_id }}">
+<article class="card{% if big %} card-big{% endif %}{% if e.photo %} has-photo{% endif %} cat-{{ e.cat.key }}" data-cat="{{ e.cat.key }}" data-unit="{{ e.a.source_id }}">
+  {% if e.photo %}{{ photo(e, big) }}{% endif %}
+  <div class="card-body">
   {% if show_cat or big %}<a class="tag cat-{{ e.cat.key }}" href="{{ root }}kategoria/{{ e.cat.key }}.html">{{ e.cat.emoji }} {{ e.cat.label }}</a>{% endif %}
   <h3><a href="{{ root }}wpis/{{ e.slug }}.html">{{ e.a.title }}</a></h3>
   {{ meta(e, show_unit) }}
   {% if e.summary %}<p class="lead">{{ e.summary }}</p>{% endif %}
+  {% if e.a.videos %}<p class="video-note">▶ film w komunikacie</p>{% endif %}
+  </div>
 </article>
 {%- endmacro %}
 

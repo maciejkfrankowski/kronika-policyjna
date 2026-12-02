@@ -12,7 +12,24 @@
       <a class="unit" href="{{ root }}jednostka/{{ e.a.source_id }}.html">{{ e.unit.name if e.unit else e.a.source_id }}</a>
       {% if e.place %}<span class="place">📍 {{ e.place }}</span>{% endif %}
     </p>
+    {% if e.photo %}
+    <figure class="hero-photo">
+      <a href="{{ e.photo }}" rel="noopener"><img src="{{ e.photo }}" alt="Zdjęcie do komunikatu: {{ e.a.title }}" decoding="async"></a>
+      <figcaption>{{ e.credit }}</figcaption>
+    </figure>
+    {% endif %}
     {% if e.summary %}<p class="lead big">{{ e.summary }}</p>{% endif %}
+    {% if e.a.videos %}
+    <ul class="videos">
+      {% for v in e.a.videos %}<li><a href="{{ v }}" rel="noopener">▶ Film {% if e.a.videos|length > 1 %}{{ loop.index }} {% endif %}– zobacz ↗</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if e.photos|length > 1 %}
+    <div class="gallery">
+      {% for p in e.photos[1:] %}<a href="{{ p }}" rel="noopener"><img src="{{ thumb_url(p) }}" alt="" loading="lazy" onerror="this.onerror=null;this.src='{{ p }}'"></a>{% endfor %}
+    </div>
+    <p class="muted credit">{{ e.credit }}. Kliknij, aby otworzyć w pełnym rozmiarze.</p>
+    {% endif %}
     <p><a class="btn" href="{{ e.a.url }}" rel="noopener">Pełny komunikat na stronie komendy ↗</a></p>
 
     <details class="why">

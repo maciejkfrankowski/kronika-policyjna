@@ -17,6 +17,7 @@ Struktura wyjścia:
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -73,6 +74,23 @@ class Entry:
     def unit_name(self) -> str:
         return self.unit.short_name if self.unit else self.a.source_id
 
+    @property
+    def photos(self) -> list[str]:
+        return [u for u in self.a.images if PHOTO_RE.search(u)]
+
+    @property
+    def photo(self) -> str | None:
+        return self.photos[0] if self.photos else None
+
+    @property
+    def thumb(self) -> str | None:
+        return thumb_url(self.photo) if self.photo else None
+
+    @property
+    def credit(self) -> str:
+        """Podpis zdjęcia, np. „fot. KPP w Policach”."""
+        return f"fot. {self.unit_name}"
+
 
 @dataclass
 class Week:
@@ -104,6 +122,20 @@ MONTHS_NOM = ("styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lip
 
 
 # ---------------------------------------------------------------- pomocnicze
+
+PHOTO_RE = re.compile(r"\.(?:jpe?g|png|webp)(?:\?.*)?$", re.IGNORECASE)
+_FULL_IMG = re.compile(r"^(?P<dir>.*/dokumenty/zalaczniki/\d+)/(?P<name>[\w-]+)\.(?P<ext>jpe?g|png)(?:\?.*)?$",
+                       re.IGNORECASE)
+
+
+def thumb_url(url: str) -> str:
+    """Miniatura z CMS Policji (300×225): .../zalaczniki/211/211-248903.jpg -> .../211/mini/211-248903_m1.jpg.
+
+    Dla innych adresów zwraca oryginał. Szablon i tak ma fallback (onerror) na pełne zdjęcie.
+    """
+    m = _FULL_IMG.match(url)
+    return f"{m['dir']}/mini/{m['name']}_m1.{m['ext']}" if m else url
+
 
 def entry_slug(a: Article) -> str:
     return f"{a.source_id}-{a.article_id}"
@@ -238,7 +270,7 @@ class SiteBuilder:
             trim_blocks=True,
             lstrip_blocks=True,
         )
-        self.env.globals.update(categories=[*CATEGORIES, OTHER], region_label=region_label,
+        self.env.globals.update(categories=[*CATEGORIES, OTHER], region_label=region_label, thumb_url=thumb_url,
                                 generated=datetime.now().strftime("%d.%m.%Y %H:%M"))
         self.pages = 0
 
@@ -313,7 +345,7 @@ class SiteBuilder:
         self.render("reguly.html", "rules.html", items=entries, min_score=MIN_SCORE)
         (self.out / "data").mkdir(exist_ok=True)
         index = [{"s": e.slug, "t": e.a.title, "l": e.summary, "d": e.a.published.isoformat(),
-                  "u": e.unit_name, "c": e.cat.key} for e in entries]
+                  "u": e.unit_name, "c": e.cat.key, "i": e.thumb or ""} for e in entries]
         cats = {c.key: f"{c.emoji} {c.label}" for c in (*CATEGORIES, OTHER)}
         (self.out / "data" / "search.json").write_text(
             json.dumps({"cats": cats, "items": index}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

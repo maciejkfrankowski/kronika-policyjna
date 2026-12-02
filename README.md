@@ -122,8 +122,13 @@ Stałe do strojenia na górze `site.py`: `HOME_DAYS`, `HOME_PER_SECTION`, `HEADL
 potem wynik reguł, potem data. Komunikaty z silnym wątkiem profilaktycznym (wynik `profilaktyka` ≥ ½ wyniku
 zwycięskiej kategorii) są pomijane – to zwykle prelekcje *o* przemocy, nie zdarzenia.
 
-**Treść publiczna:** tylko tytuł, lead, data, jednostka, kategoria, miejscowość i link do źródła.
-Zdjęcia nie są pobierane ani hotlinkowane (kolor/emoji kategorii zamiast miniatury).
+**Treść publiczna:** tytuł, lead, data, jednostka, kategoria, miejscowość, zdjęcia i link do źródła.
+
+**Zdjęcia (v0.4.1):** wyświetlane bezpośrednio z serwisów policja.gov.pl (bez kopiowania do repo), podpis
+„fot. KPP w …” wg jednostki. Karty używają miniatury CMS (`.../zalaczniki/211/mini/211-248903_m1.jpg`, 300×225,
+~11 KB) z fallbackiem na pełne zdjęcie; „Najważniejsze” i strona wpisu – pełne zdjęcie, na wpisie galeria pozostałych.
+**Filmy:** scraper zapisuje linki YouTube (`<lite-youtube>`, iframe) i `.mp4` do kolumny `videos`; karta ma znacznik
+„▶ film w komunikacie”, wpis – przyciski do filmów. Starsze komunikaty dostaną filmy po `scrape --refresh`.
 Uwaga: `data/kronika.sqlite` zawiera pełne treści komunikatów – w publicznym repo będą widoczne.
 Jeśli to problem: baza w osobnym prywatnym repo albo `actions/cache` zamiast commitu.
 
