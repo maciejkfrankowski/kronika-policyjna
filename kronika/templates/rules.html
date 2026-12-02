@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Podgląd klasyfikacji{% endblock %}
+{% block content %}
+<section class="weekhead"><div><p class="kicker">Dla redakcji</p><h1>Podgląd klasyfikacji</h1>
+<p class="stats">Wyniki reguł regex dla każdego komunikatu. „Niepewne” = różnica między dwiema najlepszymi kategoriami ≤ 2 pkt albo wynik poniżej progu ({{ min_score }}). Kliknij nagłówek, by sortować.</p></div></section>
+<label class="unitsel"><input type="checkbox" data-only-unsure> tylko niepewne</label>
+<div class="tablewrap">
+<table class="rules" data-sortable>
+  <thead><tr><th>Data</th><th>Jednostka</th><th>Tytuł</th><th>Kategoria</th><th>Wyniki</th><th>Źródło</th></tr></thead>
+  <tbody>
+  {% for e in items %}
+    {% set sc = e.a.category_scores|dictsort(by='value', reverse=true) %}
+    {% set unsure = (not sc) or sc[0][1] < min_score or (sc|length > 1 and sc[0][1] - sc[1][1] <= 2) %}
+    <tr{% if unsure %} class="unsure"{% endif %}>
+      <td>{{ e.a.published.strftime('%d.%m.%Y') }}</td>
+      <td>{{ e.unit_name }}</td>
+      <td><a href="{{ root }}wpis/{{ e.slug }}.html">{{ e.a.title }}</a></td>
+      <td><span class="tag cat-{{ e.cat.key }}">{{ e.cat.emoji }} {{ e.cat.label }}</span></td>
+      <td class="mono">{% for k, v in sc %}{{ k }}:{{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td>{{ e.a.classified_by }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

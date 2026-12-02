@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Źródła i stan pobierania{% endblock %}
+{% block content %}
+<section class="weekhead"><div><p class="kicker">Źródła</p><h1>Źródła i stan pobierania</h1>
+<p class="stats">Ostatnie pobranie: <strong>{{ last_scraped or 'brak danych' }}</strong>. Jednostka bez komunikatu od ponad {{ stale_days }} dni jest oznaczona – może to oznaczać zmianę szablonu strony.</p></div></section>
+<div class="tablewrap">
+<table class="rules">
+  <thead><tr><th>Jednostka</th><th>Komunikaty</th><th>Ostatni komunikat</th><th>Strona</th></tr></thead>
+  <tbody>
+  {% for s, cnt, last, stale in rows %}
+  <tr{% if stale %} class="unsure"{% endif %}>
+    <td><a href="{{ root }}jednostka/{{ s.id }}.html">{{ s.name }}</a></td>
+    <td>{{ cnt }}</td>
+    <td>{{ last.strftime('%d.%m.%Y') if last else '—' }}{% if stale %} ⚠️{% endif %}</td>
+    <td><a href="{{ s.base_url }}{{ s.list_path }}" rel="noopener">{{ s.base_url|replace('https://','') }} ↗</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

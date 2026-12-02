@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Kronika policyjna{% endblock %} · {{ region_label }}</title>
+<meta name="description" content="{% block description %}Kronika policyjna – zdarzenia z komunikatów komend Policji, {{ region_label }}.{% endblock %}">
+<link rel="stylesheet" href="{{ root }}static/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="{{ root }}index.html">
+      <span class="brand-mark" aria-hidden="true">●</span>
+      <span><strong>Kronika policyjna</strong><small>{{ region_label }}</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Nawigacja główna">
+      <a href="{{ root }}index.html"{% if page == 'index.html' %} aria-current="page"{% endif %}>Aktualności</a>
+      <a href="{{ root }}tydzien/{{ weeks[0].key if weeks else '' }}.html"{% if page.startswith('tydzien/') %} aria-current="page"{% endif %}>Kronika tygodnia</a>
+      <a href="{{ root }}archiwum.html"{% if page == 'archiwum.html' %} aria-current="page"{% endif %}>Archiwum</a>
+      <a href="{{ root }}jednostki.html"{% if page == 'jednostki.html' %} aria-current="page"{% endif %}>Jednostki</a>
+      <a href="{{ root }}szukaj.html"{% if page == 'szukaj.html' %} aria-current="page"{% endif %}>Szukaj</a>
+    </nav>
+  </div>
+  <nav class="catbar" aria-label="Kategorie">
+    <div class="wrap">
+    {% for c in categories %}
+      <a class="chip cat-{{ c.key }}" href="{{ root }}kategoria/{{ c.key }}.html">{{ c.emoji }} {{ c.label }}</a>
+    {% endfor %}
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>Źródło: komunikaty prasowe jednostek Policji (serwisy policja.gov.pl). Każdy wpis zawiera skrót i link do pełnego komunikatu na stronie komendy.</p>
+    <p>Kategorie przypisane {% if classifier_mode == 'llm' %}częściowo przez model językowy, częściowo regułami{% else %}automatycznie regułami słownikowymi{% endif %} – mogą zawierać błędy. <a href="{{ root }}reguly.html">Podgląd klasyfikacji</a>.</p>
+    <p class="muted">Kronika policyjna · {{ region_label }} · aktualizacja: {{ generated }} · {{ n_total }} komunikatów · <a href="{{ root }}zrodla.html">Źródła i stan pobierania</a></p>
+  </div>
+</footer>
+<script src="{{ root }}static/app.js" defer></script>
+</body>
+</html>

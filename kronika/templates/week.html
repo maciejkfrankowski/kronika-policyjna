@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, compact_row %}
+{% block title %}{{ week.label }} ({{ week.range }}){% endblock %}
+{% block content %}
+<section class="weekhead">
+  <div>
+    <p class="kicker">Kronika tygodnia{% if partial %} · tydzień w toku{% endif %}</p>
+    <h1>{{ week.label }}<span>{{ week.range }}</span></h1>
+    <p class="stats"><strong>{{ n }}</strong> {{ n_noun }} z <strong>{{ units_active }}</strong> z {{ activity|length }} jednostek</p>
+  </div>
+  <nav class="pager" aria-label="Tygodnie">
+    {% if older %}<a href="{{ root }}tydzien/{{ older.key }}.html">← {{ older.range }}</a>{% endif %}
+    {% if newer %}<a href="{{ root }}tydzien/{{ newer.key }}.html">{{ newer.range }} →</a>{% endif %}
+  </nav>
+</section>
+
+<div class="filters" data-filters>
+  <div class="chips" role="group" aria-label="Filtr kategorii">
+    <button type="button" class="chip is-on" data-filter-cat="">Wszystkie <b>{{ n }}</b></button>
+    {% for c, cnt in cat_counts %}
+    <button type="button" class="chip cat-{{ c.key }}" data-filter-cat="{{ c.key }}">{{ c.emoji }} {{ c.label }} <b>{{ cnt }}</b></button>
+    {% endfor %}
+  </div>
+  <label class="unitsel">Jednostka
+    <select data-filter-unit>
+      <option value="">wszystkie</option>
+      {% for s, cnt in activity if cnt %}<option value="{{ s.id }}">{{ s.short_name }} ({{ cnt }})</option>{% endfor %}
+    </select>
+  </label>
+</div>
+
+<div class="layout">
+  <div class="col-main">
+    {% if headlines %}
+    <section class="headlines" aria-label="Najważniejsze">
+      <h2 class="sec-title">Najważniejsze</h2>
+      <div class="grid-head">
+        {% for e in headlines %}{{ card(e, show_cat=true, big=loop.first) }}{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% for c, items in sections %}
+    <section class="section" id="{{ c.key }}" data-section="{{ c.key }}">
+      <h2 class="sec-title cat-{{ c.key }}">{{ c.emoji }} {{ c.label }} <small>{{ items|length }}</small></h2>
+      <div class="grid">
+        {% for e in items %}{{ card(e) }}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    {% for c, items in compact %}
+    <section class="section compact" id="{{ c.key }}" data-section="{{ c.key }}">
+      <h2 class="sec-title cat-{{ c.key }}">{{ c.emoji }} {{ c.label }} – w skrócie <small>{{ items|length }}</small></h2>
+      <ul class="shortlist">
+        {% for e in items %}{{ compact_row(e) }}{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    <p class="empty-filter" hidden>Brak komunikatów dla wybranego filtra.</p>
+  </div>
+
+  <aside class="col-side">
+    <section class="box">
+      <h2>Aktywność jednostek</h2>
+      <ol class="bars">
+        {% for s, cnt in activity %}
+        <li><a href="{{ root }}jednostka/{{ s.id }}.html">{{ s.short_name|replace('KPP w ','')|replace('KMP w ','') }}</a>
+          <span class="bar" style="--w: {{ (100 * cnt / activity_max)|round|int }}%"></span><b>{{ cnt }}</b></li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="box">
+      <h2>Poprzednie tygodnie</h2>
+      <ul class="weeks">
+        {% for w in weeks[:8] if w.key != week.key %}
+        <li><a href="{{ root }}tydzien/{{ w.key }}.html">{{ w.range }}</a> <span class="muted">{{ w.entries|length }}</span></li>
+        {% endfor %}
+      </ul>
+      <a class="more" href="{{ root }}archiwum.html">Całe archiwum →</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

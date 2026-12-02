@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Jednostki{% endblock %}
+{% block content %}
+<section class="weekhead"><div><p class="kicker">Źródła</p><h1>Jednostki Policji</h1>
+<p class="stats">{{ units|length }} komend miejskich i powiatowych</p></div></section>
+<ul class="tiles">
+  {% for s, cnt in units %}
+  <li><a href="{{ root }}jednostka/{{ s.id }}.html"><strong>{{ s.short_name }}</strong><span>{{ s.base_url|replace('https://','') }}</span><b>{{ cnt }}</b></a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

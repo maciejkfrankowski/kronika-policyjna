@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="weekhead">
+  <div>
+    <p class="kicker">{% if unit %}Jednostka{% else %}Kategoria{% endif %}</p>
+    <h1>{{ heading }}</h1>
+    <p class="stats"><strong>{{ items|length }}</strong> komunikatów w bazie
+      {% if unit %} · <a href="{{ unit.base_url }}{{ unit.list_path }}" rel="noopener">strona komendy ↗</a>{% endif %}</p>
+  </div>
+</section>
+{% if unit and cat_counts %}
+<div class="chips static">
+  {% for c in categories if cat_counts[c.key] %}
+  <span class="chip cat-{{ c.key }}">{{ c.emoji }} {{ c.label }} <b>{{ cat_counts[c.key] }}</b></span>
+  {% endfor %}
+</div>
+{% endif %}
+{% set ns = namespace(month='') %}
+{% for e in items %}
+  {% set m = e.a.published.strftime('%Y-%m') %}
+  {% if m != ns.month %}
+    {% if not loop.first %}</div>{% endif %}
+    <h2 class="sec-title">{{ e.date_long.split(' ', 1)[1] }}</h2>
+    <div class="grid">
+    {% set ns.month = m %}
+  {% endif %}
+  {{ card(e, show_unit=not unit, show_cat=not category) }}
+  {% if loop.last %}</div>{% endif %}
+{% else %}
+<p class="muted">Brak komunikatów.</p>
+{% endfor %}
+{% endblock %}

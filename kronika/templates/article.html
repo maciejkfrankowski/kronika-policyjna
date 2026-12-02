@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import compact_row %}
+{% block title %}{{ e.a.title }}{% endblock %}
+{% block description %}{{ e.summary[:160] }}{% endblock %}
+{% block content %}
+<div class="layout">
+  <article class="col-main entry">
+    <a class="tag cat-{{ e.cat.key }}" href="{{ root }}kategoria/{{ e.cat.key }}.html">{{ e.cat.emoji }} {{ e.cat.label }}</a>
+    <h1>{{ e.a.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ e.a.published.isoformat() }}">{{ e.date_long }}</time>
+      <a class="unit" href="{{ root }}jednostka/{{ e.a.source_id }}.html">{{ e.unit.name if e.unit else e.a.source_id }}</a>
+      {% if e.place %}<span class="place">📍 {{ e.place }}</span>{% endif %}
+    </p>
+    {% if e.summary %}<p class="lead big">{{ e.summary }}</p>{% endif %}
+    <p><a class="btn" href="{{ e.a.url }}" rel="noopener">Pełny komunikat na stronie komendy ↗</a></p>
+
+    <details class="why">
+      <summary>Dlaczego „{{ e.cat.label }}”?</summary>
+      <p class="muted">Klasyfikacja: {% if e.a.classified_by == 'llm' %}model językowy (wyniki reguł poniżej dla porównania){% else %}reguły regex – trafienie w tytule ×{{ weights[0][1] }}, w leadzie ×{{ weights[1][1] }}, w treści ×{{ weights[2][1] }}; próg {{ min_score }} pkt{% endif %}.</p>
+      {% if rules %}
+      <table class="scores">
+        {% for r in rules %}<tr{% if r.cat.key == e.cat.key %} class="win"{% endif %}><td>{{ r.cat.emoji }} {{ r.cat.label }}</td><td>{{ r.score }}</td></tr>{% endfor %}
+      </table>
+      {% else %}<p class="muted">Żadna reguła nie trafiła – kategoria „Inne”.</p>{% endif %}
+    </details>
+  </article>
+  <aside class="col-side">
+    {% if related %}
+    <section class="box">
+      <h2>Inne z: {{ e.unit_name }}</h2>
+      <ul class="shortlist">{% for r in related %}{{ compact_row(r, show_unit=false) }}{% endfor %}</ul>
+      <a class="more" href="{{ root }}jednostka/{{ e.a.source_id }}.html">Wszystkie →</a>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

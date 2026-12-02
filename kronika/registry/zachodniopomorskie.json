@@ -1,0 +1,147 @@
+{
+  "region": "zachodniopomorskie",
+  "generated": "2026-12-02",
+  "source_page": "https://zachodniopomorska.policja.gov.pl/sz/o-policji/jednostki",
+  "units": [
+    {
+      "id": "kmp-koszalin",
+      "name": "Komenda Miejska Policji w Koszalinie",
+      "base_url": "https://koszalin.policja.gov.pl",
+      "list_path": "/zk/aktual/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kmp-swinoujscie",
+      "name": "Komenda Miejska Policji w Świnoujściu",
+      "base_url": "https://swinoujscie.policja.gov.pl",
+      "list_path": "/zsw/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kmp-szczecin",
+      "name": "Komenda Miejska Policji w Szczecinie",
+      "base_url": "https://szczecin.policja.gov.pl",
+      "list_path": "/szm/dzialania-policji/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-bialogard",
+      "name": "Komenda Powiatowa Policji w Białogardzie",
+      "base_url": "https://bialogard.policja.gov.pl",
+      "list_path": "/zbi/aktu/aktu",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-choszczno",
+      "name": "Komenda Powiatowa Policji w Choszcznie",
+      "base_url": "https://choszczno.policja.gov.pl",
+      "list_path": "/zch/aktu/aktu",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-drawsko",
+      "name": "Komenda Powiatowa Policji w Drawsku Pom.",
+      "base_url": "https://drawsko.policja.gov.pl",
+      "list_path": "/zdr/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-goleniow",
+      "name": "Komenda Powiatowa Policji w Goleniowie",
+      "base_url": "https://goleniow.policja.gov.pl",
+      "list_path": "/zgl/aktual/aktu",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-gryfice",
+      "name": "Komenda Powiatowa Policji w Gryficach",
+      "base_url": "https://gryfice.policja.gov.pl",
+      "list_path": "/zgy/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-gryfino",
+      "name": "Komenda Powiatowa Policji w Gryfinie",
+      "base_url": "https://gryfino.policja.gov.pl",
+      "list_path": "/zgr/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-kamien",
+      "name": "Komenda Powiatowa Policji w Kamieniu Pom.",
+      "base_url": "https://kamien.policja.gov.pl",
+      "list_path": "/zka/aktualnosci/aktu",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-kolobrzeg",
+      "name": "Komenda Powiatowa Policji w Kołobrzegu",
+      "base_url": "https://kolobrzeg.policja.gov.pl",
+      "list_path": "/zkl/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-lobez",
+      "name": "Komenda Powiatowa Policji w Łobzie",
+      "base_url": "https://lobez.policja.gov.pl",
+      "list_path": "/zlo/aktu/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-mysliborz",
+      "name": "Komenda Powiatowa Policji w Myśliborzu",
+      "base_url": "https://mysliborz.policja.gov.pl",
+      "list_path": "/zmy/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-police",
+      "name": "Komenda Powiatowa Policji w Policach",
+      "base_url": "https://police.policja.gov.pl",
+      "list_path": "/zpl/aktualnos/aktual",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-pyrzyce",
+      "name": "Komenda Powiatowa Policji w Pyrzycach",
+      "base_url": "https://pyrzyce.policja.gov.pl",
+      "list_path": "/zpy/aktual/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-slawno",
+      "name": "Komenda Powiatowa Policji w Sławnie",
+      "base_url": "https://slawno.policja.gov.pl",
+      "list_path": "/zsl/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-stargard",
+      "name": "Komenda Powiatowa Policji w Stargardzie",
+      "base_url": "https://stargard.policja.gov.pl",
+      "list_path": "/zst/dzialania-policji/aktualno",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-swidwin",
+      "name": "Komenda Powiatowa Policji w Świdwinie",
+      "base_url": "https://swidwin.policja.gov.pl",
+      "list_path": "/zsd/aktualnosci/aktu",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-szczecinek",
+      "name": "Komenda Powiatowa Policji w Szczecinku",
+      "base_url": "https://szczecinek.policja.gov.pl",
+      "list_path": "/zsz/dzialania-policji/aktualnosci",
+      "region": "zachodniopomorskie"
+    },
+    {
+      "id": "kpp-walcz",
+      "name": "Komenda Powiatowa Policji w Wałczu",
+      "base_url": "https://walcz.policja.gov.pl",
+      "list_path": "/zwa/aktualnosci/aktualnosci",
+      "region": "zachodniopomorskie"
+    }
+  ]
+}

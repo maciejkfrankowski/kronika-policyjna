@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Szukaj{% endblock %}
+{% block content %}
+<section class="weekhead"><div><p class="kicker">Wyszukiwarka</p><h1>Szukaj w kronice</h1></div></section>
+<form class="search" data-search role="search" onsubmit="return false">
+  <input type="search" name="q" placeholder="np. promile, Police, hulajnoga…" autocomplete="off" autofocus aria-label="Szukana fraza">
+  <select name="c" aria-label="Kategoria"><option value="">wszystkie kategorie</option>
+    {% for c in categories %}<option value="{{ c.key }}">{{ c.emoji }} {{ c.label }}</option>{% endfor %}
+  </select>
+</form>
+<p class="muted" data-search-count></p>
+<div class="grid" data-search-results></div>
+<noscript><p>Wyszukiwarka wymaga JavaScriptu. Przeglądaj <a href="archiwum.html">archiwum</a>.</p></noscript>
+{% endblock %}

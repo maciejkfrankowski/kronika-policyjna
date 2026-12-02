@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Archiwum{% endblock %}
+{% block content %}
+<section class="weekhead"><div><p class="kicker">Archiwum</p><h1>Wszystkie tygodnie</h1></div></section>
+{% for month, ws in months %}
+<h2 class="sec-title">{{ month }}</h2>
+<ul class="tiles">
+  {% for w in ws %}
+  <li><a href="{{ root }}tydzien/{{ w.key }}.html"><strong>{{ w.label }}</strong><span>{{ w.range }}</span><b>{{ w.entries|length }}</b></a></li>
+  {% endfor %}
+</ul>
+{% else %}<p class="muted">Brak danych.</p>
+{% endfor %}
+{% endblock %}

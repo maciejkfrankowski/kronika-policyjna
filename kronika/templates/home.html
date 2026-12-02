@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, compact_row %}
+{% block content %}
+<section class="today">
+  <div class="today-head">
+    <h2 class="sec-title">Ostatnie zdarzenia</h2>
+    <a class="more" href="{{ root }}tydzien/{{ weeks[0].key }}.html">Kronika tygodnia: {{ weeks[0].range }} →</a>
+  </div>
+  <ul class="shortlist today-list">
+    {% for e in latest %}{{ compact_row(e, show_cat=true) }}{% endfor %}
+  </ul>
+</section>
+
+<div class="layout">
+  <div class="col-main">
+    {% if headlines %}
+    <section class="headlines" aria-label="Najważniejsze">
+      <h2 class="sec-title">Najważniejsze z ostatnich {{ headline_days }} dni</h2>
+      <div class="grid-head">
+        {% for e in headlines %}{{ card(e, show_cat=true, big=loop.first) }}{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% for c, items, total in sections %}
+    <section class="section" id="{{ c.key }}">
+      <div class="sec-head">
+        <h2 class="sec-title cat-{{ c.key }}">{{ c.emoji }} {{ c.label }}</h2>
+        <a class="more" href="{{ root }}kategoria/{{ c.key }}.html">Zobacz wszystkie ({{ total }}) →</a>
+      </div>
+      <div class="grid">
+        {% for e in items %}{{ card(e) }}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    {% for c, items, total in compact %}
+    <section class="section compact" id="{{ c.key }}">
+      <div class="sec-head">
+        <h2 class="sec-title cat-{{ c.key }}">{{ c.emoji }} {{ c.label }} – w skrócie</h2>
+        <a class="more" href="{{ root }}kategoria/{{ c.key }}.html">Zobacz wszystkie ({{ total }}) →</a>
+      </div>
+      <ul class="shortlist">{% for e in items %}{{ compact_row(e) }}{% endfor %}</ul>
+    </section>
+    {% endfor %}
+  </div>
+
+  <aside class="col-side">
+    {% include "_useful.html" %}
+    <section class="box">
+      <h2>Aktywność jednostek <small>7 dni</small></h2>
+      <ol class="bars">
+        {% for s, cnt in activity %}
+        <li><a href="{{ root }}jednostka/{{ s.id }}.html">{{ s.short_name|replace('KPP w ','')|replace('KMP w ','') }}</a>
+          <span class="bar" style="--w: {{ (100 * cnt / activity_max)|round|int }}%"></span><b>{{ cnt }}</b></li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="box">
+      <h2>Kronika tygodnia</h2>
+      <ul class="weeks">
+        {% for w in weeks[:6] %}
+        <li><a href="{{ root }}tydzien/{{ w.key }}.html">{{ w.range }}</a> <span class="muted">{{ w.entries|length }}</span></li>
+        {% endfor %}
+      </ul>
+      <a class="more" href="{{ root }}archiwum.html">Całe archiwum →</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

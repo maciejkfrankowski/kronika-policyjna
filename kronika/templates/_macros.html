@@ -1,0 +1,25 @@
+{% macro meta(e, show_unit=true) -%}
+<p class="meta">
+  <time datetime="{{ e.a.published.isoformat() }}">{{ e.date_short }}</time>
+  {% if show_unit %}<a class="unit" href="{{ root }}jednostka/{{ e.a.source_id }}.html">{{ e.unit_name }}</a>{% endif %}
+  {% if e.place %}<span class="place">📍 {{ e.place }}</span>{% endif %}
+</p>
+{%- endmacro %}
+
+{% macro card(e, show_unit=true, show_cat=false, big=false) -%}
+<article class="card{% if big %} card-big{% endif %} cat-{{ e.cat.key }}" data-cat="{{ e.cat.key }}" data-unit="{{ e.a.source_id }}">
+  {% if show_cat or big %}<a class="tag cat-{{ e.cat.key }}" href="{{ root }}kategoria/{{ e.cat.key }}.html">{{ e.cat.emoji }} {{ e.cat.label }}</a>{% endif %}
+  <h3><a href="{{ root }}wpis/{{ e.slug }}.html">{{ e.a.title }}</a></h3>
+  {{ meta(e, show_unit) }}
+  {% if e.summary %}<p class="lead">{{ e.summary }}</p>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro compact_row(e, show_unit=true, show_cat=false) -%}
+<li data-cat="{{ e.cat.key }}" data-unit="{{ e.a.source_id }}">
+  <time datetime="{{ e.a.published.isoformat() }}">{{ e.a.published.strftime('%d.%m') }}</time>
+  {% if show_cat %}<span class="dot cat-{{ e.cat.key }}" title="{{ e.cat.label }}">{{ e.cat.emoji }}</span>{% endif %}
+  {% if show_unit %}<span class="unit">{{ e.unit_name }}</span>{% endif %}
+  <a href="{{ root }}wpis/{{ e.slug }}.html">{{ e.a.title }}</a>
+</li>
+{%- endmacro %}
