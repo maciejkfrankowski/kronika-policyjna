@@ -106,7 +106,9 @@ def cmd_recategorize(args: argparse.Namespace) -> None:
     ids = [s.id for s in _selected(args)] if (args.source or args.region) else None
     with Store(args.db) as store:
         arts = store.query(source_ids=ids)
+        changed = 0
         for a in arts:
+            before = (a.category, a.category_scores, a.locations, a.classified_by, a.event_place)
             keep = a.category if (a.classified_by == "llm" and not args.overwrite_llm) else None
             categorize(a)  # zawsze odświeża category_scores
             if keep:
@@ -115,8 +117,11 @@ def cmd_recategorize(args: argparse.Namespace) -> None:
                 a.classified_by, a.event_place = "rules", None
             if a.source_id in SOURCES:
                 detect_locations(a, SOURCES[a.source_id])
-            store.upsert(a)
-    print(f"Przeliczono reguły dla {len(arts)} komunikatów")
+            # Zapis tylko przy zmianie: niezmieniona baza = brak commitu w GitHub Actions.
+            if (a.category, a.category_scores, a.locations, a.classified_by, a.event_place) != before:
+                store.upsert(a)
+                changed += 1
+    print(f"Przeliczono reguły dla {len(arts)} komunikatów, zmienionych: {changed}")
 
 
 def cmd_export(args: argparse.Namespace) -> None:

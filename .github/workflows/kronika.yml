@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -46,12 +46,19 @@ jobs:
           git config user.name "kronika-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/kronika.sqlite
-          git diff --cached --quiet || (git commit -m "dane: aktualizacja $(date -u +%FT%H:%MZ)" && git push)
+          if git diff --cached --quiet; then echo "Baza bez zmian"; exit 0; fi
+          git commit -m "dane: aktualizacja $(date -u +%FT%H:%MZ)"
+          # Inny przebieg mógł w międzyczasie wypchnąć bazę: dociągnij i zostaw naszą wersję pliku.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
 
       - name: Zbuduj stronę
         run: python -m kronika site --region zachodniopomorskie --out site
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
